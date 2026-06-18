@@ -25,32 +25,44 @@ import HeaderLink from './HeaderLink.astro';
 </header>
 
 <script>
-	const themeToggleBtn = document.getElementById('theme-toggle');
-	
-	const getTheme = () => {
-		if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-			return localStorage.getItem('theme');
+	function initThemeToggle() {
+		const themeToggleBtn = document.getElementById('theme-toggle');
+		
+		const getTheme = () => {
+			if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+				return localStorage.getItem('theme');
+			}
+			return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		};
+		
+		const setTheme = (theme: string) => {
+			if (theme === 'dark') {
+				document.documentElement.classList.add('dark');
+			} else {
+				document.documentElement.classList.remove('dark');
+			}
+			if (typeof localStorage !== 'undefined') {
+				localStorage.setItem('theme', theme);
+			}
+		};
+		
+		// Set initial state
+		setTheme(getTheme());
+		
+		if (themeToggleBtn && !themeToggleBtn.dataset.listenerAttached) {
+			themeToggleBtn.addEventListener('click', () => {
+				const currentTheme = getTheme();
+				const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+				setTheme(nextTheme);
+				window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: nextTheme } }));
+			});
+			themeToggleBtn.dataset.listenerAttached = 'true';
 		}
-		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-	};
+	}
 	
-	const setTheme = (theme: string) => {
-		if (theme === 'dark') {
-			document.documentElement.classList.add('dark');
-		} else {
-			document.documentElement.classList.remove('dark');
-		}
-		if (typeof localStorage !== 'undefined') {
-			localStorage.setItem('theme', theme);
-		}
-	};
+	// Init on initial load
+	initThemeToggle();
 	
-	setTheme(getTheme());
-	
-	themeToggleBtn?.addEventListener('click', () => {
-		const currentTheme = getTheme();
-		const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
-		setTheme(nextTheme);
-		window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: nextTheme } }));
-	});
+	// Re-init on View Transitions navigation
+	document.addEventListener('astro:page-load', initThemeToggle);
 </script>
