@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import WebGlBackground from '../../components/WebGlBackground';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<WebGlBackground client:load />
+		<div class="relative z-10 flex flex-col min-h-screen">
+			<Header />
+			<main class="flex-grow max-w-3xl mx-auto px-4 py-8 w-full">
+				<h1 class="text-3xl font-bold mb-10 tracking-tight text-[var(--text-color)]">Articles</h1>
+				<section>
+					<ul class="flex flex-col gap-10 list-none m-0 p-0">
+						{
+							posts.map((post) => (
+								<li class="group">
+									<a href={`/blog/${post.id}/`} class="block no-underline">
+										{post.data.heroImage && (
+											<div class="mb-4 overflow-hidden rounded-lg">
+												<Image width={720} height={360} src={post.data.heroImage} alt="" class="w-full object-cover aspect-video hover:scale-[1.02] transition-transform duration-500 rounded-lg" />
+											</div>
+										)}
+										<h4 class="text-2xl font-semibold m-0 leading-snug group-hover:text-[var(--accent-color)] transition-colors">
+											{post.data.title}
+										</h4>
+										<p class="mt-2 text-[var(--text-muted)] text-sm">
+											<FormattedDate date={post.data.pubDate} />
+										</p>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</section>
+			</main>
+			<Footer />
+		</div>
+	</body>
+</html>

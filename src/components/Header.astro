@@ -1,0 +1,56 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+---
+
+<header class="py-6 px-4 mb-8">
+	<nav class="flex items-center justify-between max-w-3xl mx-auto">
+		<h2 class="text-xl font-bold m-0 tracking-tight">
+			<a href="/" class="text-[var(--text-color)] no-underline hover:text-[var(--accent-color)]">{SITE_TITLE}</a>
+		</h2>
+		<div class="flex items-center gap-6">
+			<HeaderLink href="/" class="text-[var(--text-muted)] text-sm font-medium hover:text-[var(--text-color)] transition-colors">Home</HeaderLink>
+			<HeaderLink href="/blog" class="text-[var(--text-muted)] text-sm font-medium hover:text-[var(--text-color)] transition-colors">Blog</HeaderLink>
+			<HeaderLink href="/about" class="text-[var(--text-muted)] text-sm font-medium hover:text-[var(--text-color)] transition-colors">About</HeaderLink>
+			<button 
+				id="theme-toggle" 
+				class="ml-2 w-8 h-8 flex items-center justify-center rounded-full bg-[var(--border-color)] text-[var(--text-color)] hover:bg-[var(--accent-color)] hover:text-white transition-colors cursor-pointer"
+				aria-label="Toggle dark mode"
+			>
+				<svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+				<svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+			</button>
+		</div>
+	</nav>
+</header>
+
+<script>
+	const themeToggleBtn = document.getElementById('theme-toggle');
+	
+	const getTheme = () => {
+		if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+			return localStorage.getItem('theme');
+		}
+		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	};
+	
+	const setTheme = (theme: string) => {
+		if (theme === 'dark') {
+			document.documentElement.classList.add('dark');
+		} else {
+			document.documentElement.classList.remove('dark');
+		}
+		if (typeof localStorage !== 'undefined') {
+			localStorage.setItem('theme', theme);
+		}
+	};
+	
+	setTheme(getTheme());
+	
+	themeToggleBtn?.addEventListener('click', () => {
+		const currentTheme = getTheme();
+		const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+		setTheme(nextTheme);
+		window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: nextTheme } }));
+	});
+</script>

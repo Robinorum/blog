@@ -1,0 +1,47 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import WebGlBackground from '../components/WebGlBackground';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<WebGlBackground client:load />
+		<div class="relative z-10 flex flex-col min-h-screen">
+			<Header />
+			<main class="flex-grow max-w-3xl mx-auto px-4 py-12 w-full">
+				<div class="space-y-8">
+					<h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-color)]">
+						Bienvenue sur mon espace.
+					</h1>
+					
+					<div class="space-y-6 text-lg text-[var(--text-muted)] leading-relaxed">
+						<p>
+							Un lieu dédié à la tech, aux réflexions et à l'exploration numérique. J'y partage mes découvertes, mes projets, et mon regard sur le développement.
+						</p>
+						<p>
+							Ce site privilégie le confort de lecture et l'élégance, s'inspirant des standards du web indépendant, tout en intégrant des expérimentations interactives discrètes (comme les particules qui flottent derrière ce texte).
+						</p>
+					</div>
+
+					<div class="pt-8">
+						<a 
+							href="/blog" 
+							class="inline-flex items-center text-[var(--accent-color)] font-medium hover:text-[var(--accent-hover)] transition-colors text-lg"
+						>
+							Lire les derniers articles
+							<svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+						</a>
+					</div>
+				</div>
+			</main>
+			<Footer />
+		</div>
+	</body>
+</html>

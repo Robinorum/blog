@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import WebGlBackground from '../components/WebGlBackground';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+
+	<body>
+		<WebGlBackground client:load />
+		<div class="relative z-10 flex flex-col min-h-screen">
+			<Header />
+			<main class="flex-grow max-w-3xl mx-auto px-4 py-8 w-full">
+				<article>
+					<div class="hero-image mb-10 overflow-hidden rounded-xl shadow-sm">
+						{heroImage && <Image width={1020} height={510} src={heroImage} alt="" class="w-full object-cover aspect-video" />}
+					</div>
+					<div class="prose max-w-none prose-lg text-[var(--text-color)] prose-headings:text-[var(--text-color)] prose-a:text-[var(--accent-color)] hover:prose-a:text-[var(--accent-hover)] prose-strong:text-[var(--text-color)] prose-code:text-[var(--text-color)]">
+						<div class="title mb-10 text-center">
+							<div class="date text-sm font-medium text-[var(--text-muted)] mb-4">
+								<FormattedDate date={pubDate} />
+								{
+									updatedDate && (
+										<div class="last-updated-on italic mt-1">
+											(Mis à jour le <FormattedDate date={updatedDate} />)
+										</div>
+									)
+								}
+							</div>
+							<h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">{title}</h1>
+							<hr class="w-24 mx-auto border-t-2 border-[var(--border-color)]" />
+						</div>
+						<slot />
+					</div>
+				</article>
+			</main>
+			<Footer />
+		</div>
+	</body>
+</html>
