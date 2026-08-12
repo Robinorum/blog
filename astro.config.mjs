@@ -9,7 +9,8 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://robinorum.github.io',
+  site: 'https://robinm.eu',
+  base: '/',
   integrations: [mdx(), sitemap(), react()],
 
   fonts: [
