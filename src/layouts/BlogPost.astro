@@ -9,7 +9,7 @@ import WebGlBackground from '../components/WebGlBackground';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, title_fr, description, description_fr, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 
 <html lang="en">
@@ -23,29 +23,123 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			<Header />
 			<main class="flex-grow max-w-3xl mx-auto px-4 py-8 w-full">
 				<article>
-					<div class="hero-image mb-10 overflow-hidden rounded-xl shadow-sm">
-						{heroImage && <Image width={1020} height={510} src={heroImage} alt="" class="w-full object-cover aspect-video" />}
+					<div class="hero-image mb-10 overflow-hidden rounded-xl flex justify-center">
+						{heroImage && <Image src={heroImage} alt="" class="w-full max-w-[360px] h-auto rounded-xl shadow-sm" />}
 					</div>
 					<div class="prose max-w-none prose-lg text-[var(--text-color)] prose-headings:text-[var(--text-color)] prose-a:text-[var(--accent-color)] hover:prose-a:text-[var(--accent-hover)] prose-strong:text-[var(--text-color)] prose-code:text-[var(--text-color)]">
-						<div class="title mb-10 text-center">
-							<div class="date text-sm font-medium text-[var(--text-muted)] mb-4">
+						<div class="flex items-center justify-between flex-wrap gap-4 mb-6">
+							<div class="date text-sm font-medium text-[var(--text-muted)]">
 								<FormattedDate date={pubDate} />
 								{
 									updatedDate && (
-										<div class="last-updated-on italic mt-1">
+										<span class="last-updated-on italic ml-1">
 											(Mis à jour le <FormattedDate date={updatedDate} />)
-										</div>
+										</span>
 									)
 								}
 							</div>
-							<h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6">{title}</h1>
-							<hr class="w-24 mx-auto border-t-2 border-[var(--border-color)]" />
+							<div class="lang-switcher inline-flex items-center p-0.5 rounded-full bg-[var(--border-color)]/70 border border-[var(--border-color)] shadow-xs">
+								<button
+									type="button"
+									data-lang-btn="en"
+									class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold tracking-wider cursor-pointer transition-all"
+									aria-label="Switch to English"
+								>
+									GB
+								</button>
+								<button
+									type="button"
+									data-lang-btn="fr"
+									class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold tracking-wider cursor-pointer transition-all"
+									aria-label="Passer en français"
+								>
+									FR
+								</button>
+							</div>
 						</div>
-						<slot />
+
+						<div id="article-translatable-area" class="transition-opacity duration-200 ease-in-out">
+							<div class="title mb-10 text-center">
+								<h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+									<span class="lang-en-inline">{title}</span>
+									{title_fr && <span class="lang-fr-inline">{title_fr}</span>}
+								</h1>
+								{
+									(description || description_fr) && (
+										<p class="text-lg md:text-xl text-[var(--text-muted)] font-normal max-w-2xl mx-auto mt-3 mb-6 leading-relaxed italic">
+											<span class="lang-en-inline">{description}</span>
+											{description_fr && <span class="lang-fr-inline">{description_fr}</span>}
+										</p>
+									)
+								}
+								<hr class="w-24 mx-auto border-t-2 border-[var(--border-color)] my-8" />
+							</div>
+							<slot />
+						</div>
 					</div>
 				</article>
 			</main>
 			<Footer />
 		</div>
+
+		<script is:inline>
+			function initLangSwitcher() {
+				const switchers = document.querySelectorAll('.lang-switcher');
+				const frElements = document.querySelectorAll('.lang-fr, .lang-fr-inline');
+				if (frElements.length === 0) {
+					switchers.forEach((s) => (s.style.display = 'none'));
+					return;
+				}
+
+				const getSavedLang = () => {
+					if (typeof localStorage !== 'undefined' && localStorage.getItem('article-lang')) {
+						return localStorage.getItem('article-lang');
+					}
+					return 'en';
+				};
+
+				function applyLang(lang) {
+					document.documentElement.setAttribute('data-article-lang', lang);
+					document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+						const isCurrent = btn.getAttribute('data-lang-btn') === lang;
+						btn.classList.toggle('active-lang', isCurrent);
+						btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+					});
+				}
+
+				applyLang(getSavedLang());
+
+				document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+					if (!btn.dataset.langBound) {
+						btn.dataset.langBound = 'true';
+						btn.addEventListener('click', () => {
+							const chosen = btn.getAttribute('data-lang-btn') || 'en';
+							const current = document.documentElement.getAttribute('data-article-lang') || 'en';
+							if (chosen === current) return;
+
+							const translatableArea = document.getElementById('article-translatable-area');
+							if (translatableArea) {
+								translatableArea.style.opacity = '0';
+								setTimeout(() => {
+									applyLang(chosen);
+									if (typeof localStorage !== 'undefined') {
+										localStorage.setItem('article-lang', chosen);
+									}
+									translatableArea.style.opacity = '1';
+								}, 160);
+							} else {
+								applyLang(chosen);
+								if (typeof localStorage !== 'undefined') {
+									localStorage.setItem('article-lang', chosen);
+								}
+							}
+						});
+					}
+				});
+			}
+
+			initLangSwitcher();
+			document.addEventListener('astro:page-load', initLangSwitcher);
+		</script>
 	</body>
 </html>

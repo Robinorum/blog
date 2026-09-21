@@ -1,16 +1,68 @@
 ---
-title: 'First post'
-description: 'Lorem ipsum dolor sit amet'
-pubDate: 'Jul 08 2022'
-heroImage: '../../assets/blog-placeholder-3.jpg'
+title: 'Brain nourishment'
+title_fr: 'Nourriture pour le cerveau'
+description: 'my screen time might be my deepest secret'
+description_fr: 'mon temps d’écran est peut-être mon plus grand secret'
+pubDate: '2026-09-21'
+heroImage: '../../assets/blog1main.jpeg'
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
+<div class="lang-en">
 
-Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc. Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra massa massa ultricies mi.
+Honestly, it's not hopeless: even if my brain is constantly in a fog, I love **Reels**. It gives me a level of **joy** and **adrenaline** like I've never had before (I'm so cooked).
 
-Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
+If you're already aware of this, then you're at least slightly less cooked. 
 
-Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id cursus metus aliquam eleifend mi.
+I might be hooked on Instagram, but at least I'm self-aware, and I question myself **very often** : 
 
-Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
+> *What if, instead of scrolling for 6 hours straight, I had built a sweet fitness dashboard hooked up to my Coros watch data, that I could display on a paper screen, and keep permanently framed in my bedroom?*
+
+Unfortunately, that will remain an unanswered question: watching **Reels** is just way too easy.
+
+It's not that I lack ideas, it's more the motivation. I love coding, I love building stuff, but it's tough to get motivated to turn on your brain when you spend the whole day thinking at work, and when you get home, you just need your fix of **Reels**...
+
+![Screen time meme](../../assets/blog1second.jpeg)
+
+Same thing for my other passions: I love electronic music, and I've had a little MPK Akai for a very long time... and I've **NEVER** managed to learn seriously. 
+
+It hits me in 2-day phases, then I lose motivation, and I go right back to scrolling. Even though I'm sure I'd love it! How many times have I installed cracked **FL Studio**, only to uninstall it 3 days later for lack of space on my laptop...
+
+I put in a considerable amount of energy to write this article, and I haven't checked Instagram in way too long. 
+
+I'll leave you with these words. If you're in the same situation as me, let's not despair! We **sometimes** learn things on Instagram. **It's not hopeless**. We could get out of this, **but what for?** 
+
+**We just love Reels way too much.**
+
+![Bedtime mindfulness routine meme](../../assets/blog1third.jpeg)
+
+</div>
+
+<div class="lang-fr">
+
+En vrai, c'est pas une fatalité : même si mon cerveau est constamment dans le brouillard, j'adore les **Reels**. Ça me procure une **joie** et de **l'adrénaline** comme j'en ai jamais eu (I'm so cooked).
+
+Si vous êtes conscient de ça, alors vous êtes déjà un peu moins cooked. 
+
+Je suis peut-être dépendant d'Instagram, mais je suis au courant, et je me remets en question **très souvent** : 
+
+> *Et si, au lieu d'avoir scrollé pendant 6 heures d'affilée, j'avais construit un super dashboard de fitness connecté aux données de ma montre Coros, que je pourrais afficher sur un paper screen, et l'avoir en permanence dans un cadre dans ma chambre ?*
+
+Malheureusement, ça restera une question sans réponse : c'est bien trop simple de regarder des **Reels**.
+
+Ce ne sont pas les idées qui me manquent, mais plus la motivation. J'adore la programmation, j'adore créer des choses, mais c'est compliqué de se motiver à activer son cerveau alors que je passe ma journée à réfléchir au taf, et que quand je rentre, j'ai juste besoin de ma dose de **Reels**...
+
+![Meme temps d'écran](../../assets/blog1second.jpeg)
+
+Pareil pour mes autres passions : j'adore la musique électronique, et j'ai un petit MPK Akai depuis très longtemps... et je n'ai **JAMAIS** réussi à apprendre sérieusement. 
+
+Ça me prend par phases de 2 jours, puis je me démotive, et je retourne scroller. Alors que je suis sûr que j'adorerais ça ! Combien de fois j'ai installé **FL Studio** craqué, pour le désinstaller 3 jours après par manque de place sur mon PC portable...
+
+J'ai déployé une énergie considérable pour écrire cet article, et je n'ai pas checké Instagram depuis bien trop longtemps. 
+
+Je vous laisse sur ces mots. Si vous êtes dans la même situation que moi, ne désespérons pas ! Nous apprenons **parfois** des choses sur Instagram. **Ce n'est pas une fatalité**. On pourrait s'en sortir, **mais pour quoi faire ?** 
+
+**On aime tellement les Reels.**
+
+![Meme routine avant de dormir](../../assets/blog1third.jpeg)
+
+</div>

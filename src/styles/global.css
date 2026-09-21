@@ -87,6 +87,15 @@ img {
   height: auto;
 }
 
+.prose img {
+  max-width: 360px;
+  width: 100%;
+  height: auto;
+  margin: 1.75rem auto;
+  display: block;
+  border-radius: 12px;
+}
+
 pre {
   background: #1e293b !important;
   color: #e2e8f0 !important;
@@ -116,4 +125,49 @@ hr {
   height: 1px;
   background: var(--border-color);
   margin: 2rem 0;
+}
+
+/* Multilingual Article Support */
+html:not([data-article-lang="fr"]) .lang-fr,
+html:not([data-article-lang="fr"]) .lang-fr-inline,
+html[data-article-lang="en"] .lang-fr,
+html[data-article-lang="en"] .lang-fr-inline {
+  display: none !important;
+}
+
+html[data-article-lang="fr"] .lang-en,
+html[data-article-lang="fr"] .lang-en-inline {
+  display: none !important;
+}
+
+html[data-article-lang="fr"] .lang-fr {
+  display: block !important;
+}
+
+html[data-article-lang="fr"] .lang-fr-inline {
+  display: inline !important;
+}
+
+html:not([data-article-lang="fr"]) .lang-en,
+html[data-article-lang="en"] .lang-en {
+  display: block !important;
+}
+
+html:not([data-article-lang="fr"]) .lang-en-inline,
+html[data-article-lang="en"] .lang-en-inline {
+  display: inline !important;
+}
+
+.lang-btn.active-lang {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.lang-btn:not(.active-lang) {
+  color: var(--text-muted);
+}
+
+.lang-btn:not(.active-lang):hover {
+  color: var(--text-color);
 }

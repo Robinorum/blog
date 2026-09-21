@@ -57,8 +57,22 @@ const { title, description, image = FallbackImage } = Astro.props;
 	// Apply on initial load
 	applyTheme();
 
+	function applyArticleLang() {
+		const lang = (() => {
+			if (typeof localStorage !== 'undefined' && localStorage.getItem('article-lang')) {
+				return localStorage.getItem('article-lang');
+			}
+			return 'en';
+		})();
+		document.documentElement.setAttribute('data-article-lang', lang);
+	}
+	applyArticleLang();
+
 	// Re-apply on View Transitions navigation
-	document.addEventListener('astro:after-swap', applyTheme);
+	document.addEventListener('astro:after-swap', () => {
+		applyTheme();
+		applyArticleLang();
+	});
 </script>
 
 <!-- Canonical URL -->
